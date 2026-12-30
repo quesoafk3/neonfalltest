@@ -1,0 +1,28 @@
+name: PC Windows
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-SDL2
+      - name: Compilar
+        run: |
+          mkdir dist
+          g++ -std=c++14 -O2 src/main.cpp -o dist/neonfall.exe -lmingw32 -lSDL2main -lSDL2
+      - name: Copiar DLL
+        run: |
+          ldd dist/neonfall.exe | awk '/ucrt64/ {print $3}' | xargs -I{} cp {} dist/
+          if [ -f /ucrt64/bin/SDL3.dll ]; then cp /ucrt64/bin/SDL3.dll dist/; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: neonfall-windows
+          path: dist/
