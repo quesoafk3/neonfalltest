@@ -1,0 +1,15 @@
+NEON FALL - probar en PC (Windows)
+
+Solo la primera vez:
+1. Instala MSYS2 desde https://www.msys2.org (carpeta por defecto, C:\msys64).
+2. Abre "MSYS2 UCRT64" desde el menu Inicio y ejecuta:
+   pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-SDL2
+
+Cada vez: descomprime el zip y haz doble clic en JUGAR.bat
+
+TECLAS
+WASD mover | Flechas camara | Espacio saltar | Shift correr | C agacharse
+E usar | F disparar | Q curarse | Esc pausa
+Menus: flechas arriba/abajo, Enter para aceptar
+
+Mejor sin mando la primera vez. Si conectas uno, te pedira asignar 7 botones.
